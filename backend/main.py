@@ -11,6 +11,8 @@ FastAPI backend with full ML pipeline:
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 import joblib
 import numpy as np
 import os
@@ -212,3 +214,17 @@ def predict(data: dict):
         "activity_distribution": activity_dist,
         "hourly_distribution":   hourly_dist,
     }
+
+
+# ── Serve React frontend ─────────────────────────────────────────────────────
+FRONTEND_DIR = os.path.join(BASE_DIR, "..", "frontend", "dist")
+
+if os.path.isdir(FRONTEND_DIR):
+    app.mount("/assets", StaticFiles(directory=os.path.join(FRONTEND_DIR, "assets")), name="assets")
+
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        file_path = os.path.join(FRONTEND_DIR, full_path)
+        if full_path and os.path.isfile(file_path):
+            return FileResponse(file_path)
+        return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))

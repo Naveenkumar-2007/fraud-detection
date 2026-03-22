@@ -1,22 +1,11 @@
 services:
-  # ── Backend (FastAPI) ─────────────────────────────────────
+  # ── Single service: FastAPI serves both API + Frontend ────
   - type: web
-    name: threatsense-api
+    name: threatsense-ai
     runtime: python
-    buildCommand: pip install -r requirements.txt && python train_model.py
+    buildCommand: pip install -r requirements.txt && python train_model.py && cd frontend && npm install && npm run build
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     plan: free
     envVars:
       - key: PYTHON_VERSION
         value: "3.11.6"
-
-  # ── Frontend (React + Vite) ───────────────────────────────
-  - type: web
-    name: threatsense-frontend
-    runtime: static
-    buildCommand: cd frontend && npm install && npm run build
-    staticPublishPath: frontend/dist
-    plan: free
-    envVars:
-      - key: VITE_API_URL
-        value: https://threatsense-api.onrender.com

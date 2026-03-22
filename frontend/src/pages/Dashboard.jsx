@@ -35,7 +35,7 @@ export default function Dashboard() {
   const [error, setError] = useState("");
   const [apiOn, setApiOn] = useState(false);
 
-  useEffect(() => { fetch("http://127.0.0.1:8000/").then(r => setApiOn(r.ok)).catch(() => setApiOn(false)); }, []);
+  useEffect(() => { fetch((import.meta.env.VITE_API_URL || "http://127.0.0.1:8000") + "/").then(r => setApiOn(r.ok)).catch(() => setApiOn(false)); }, []);
 
   const hCnt = n => { setCnt(n); setEvts(p => mkEvts(n, p)); };
   const hEvt = (i, f, v) => setEvts(p => p.map((e, x) => x === i ? { ...e, [f]: v } : e));
