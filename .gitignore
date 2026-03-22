@@ -20,8 +20,10 @@ ENV/
 # ========================
 # ML Models & Data
 # ========================
-models/*.pkl
 models/*.csv
+models/*.pkl
+!models/iso_model_v2.pkl
+!models/scaler_v2.pkl
 
 # ========================
 # Jupyter Notebooks
