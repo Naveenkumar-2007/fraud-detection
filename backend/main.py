@@ -40,12 +40,12 @@ model  = joblib.load(os.path.join(MODELS_DIR, "iso_model_v2.pkl"))
 scaler = joblib.load(os.path.join(MODELS_DIR, "scaler_v2.pkl"))
 
 
-@app.get("/")
+@app.get("/api/health")
 def health():
     return {"status": "ok", "model": "IsolationForest v2", "features": 9}
 
 
-@app.post("/predict")
+@app.post("/api/predict")
 def predict(data: dict):
     """
     Payload:
